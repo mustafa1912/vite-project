@@ -26,7 +26,7 @@ export interface ProjectItem {
   id: number;
   number: string;
   title: string;
-  filter: "WordPress" | "React" | "PHP" | "C#" | "HTML" | "Webflow";
+  filter: "WordPress" | "React" | "PHP" | "C#" | "HTML" | "Webflow" | "vue";
   date: string;
   cover: string;
   url?: string;
@@ -73,7 +73,7 @@ export const siteConfig = {
   // Social Links
   socials: [
     { name: "GitHub", url: "https://github.com/mustafa1912", icon: "fa-brands fa-github" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/mostafa-w-64bbab1a4/", icon: "fa-brands fa-linkedin-in" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/mostafa-wahba-dev/", icon: "fa-brands fa-linkedin-in" },
     { name: "Facebook", url: "https://www.facebook.com/mostafaw338/", icon: "fa-brands fa-facebook-f" },
   ],
 
@@ -114,7 +114,7 @@ export const siteConfig = {
       title: "Senior Front-End Developer | WordPress Developer",
       place: "PureSoft",
       type: "On Site",
-      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WordPress" , "WebFlow"],
+      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WordPress", "WebFlow", "vue"],
       description: "Built and maintained responsive web applications using React.js, JavaScript, and Tailwind CSS, alongside custom WordPress and WooCommerce solutions. Integrated REST APIs and optimized performance and SEO for scalable web interfaces.",
     },
     {
@@ -203,10 +203,22 @@ export const siteConfig = {
   ] as TimelineItem[],
 
   // Portfolio Filters
-  portfolioFilters: ["All", "Webflow", "WordPress", "React", "PHP", "C#", "HTML"] as const,
+  portfolioFilters: ["All", "vue", "React", "Webflow", "WordPress", "PHP", "C#", "HTML"] as const,
 
   // Portfolio Projects (All 31 authentic projects with real, valid images)
   projects: [
+    {
+      id: 105,
+      number: "01",
+      title: "Tashteeb",
+      filter: "vue",
+      date: "10/2026",
+      cover: "/assets/images/tashteeb1_result.webp",
+      url: "https://tashteeb-pi.vercel.app/",
+      tags: "Cost Calculator · Real Estate & Finishing · Bilingual (AR/EN) · RTL Design · Responsive UI",
+      gallery: Array.from({ length: 17 }, (_, i) => `/assets/images/tashteeb${i + 1}_result.webp`),
+      summary: "An apartment finishing cost calculator for the Egyptian market, offering instant estimates, live material prices, and detailed quotations in Arabic and English.",
+    },
     {
       id: 105,
       number: "01",

@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     'Web Developer Resume',
     'Interactive Portfolio'
   ],
-  metadataBase: new URL('https://example.com'),
   alternates: {
     canonical: '/',
   },
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.shortBio,
-    url: 'https://example.com',
+    // url: 'https://example.com',
     siteName: siteConfig.templateName,
     locale: 'en_US',
     type: 'website',

@@ -98,17 +98,17 @@ export default function ResumePage() {
                 <div className="col-12 mt-3 d-flex flex-wrap gap-4">
                   <a
                     className="button"
-                    href="/Mostafa_Wahba_Frontend_Developer_CV.pdf"
+                    href="/Mostafa_Wahba_CV_FrontEnd.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    download="Mostafa_Wahba_Frontend_Developer_CV.pdf"
+                    download="Mostafa_Wahba_CV_FrontEnd.pdf"
                     aria-label="Download my Curriculum Vitae in PDF format"
                   >
                     <span className="button-text">Download CV</span>
                     <span className="button-icon fa fa-download" aria-hidden="true"></span>
                   </a>
-                  <Link 
-                    className="button" 
+                  <Link
+                    className="button"
                     href="/contact"
                     aria-label="Contact Me"
                   >
@@ -154,8 +154,8 @@ export default function ResumePage() {
             <div className="col-12">
               <div className="skills-grid my-3">
                 {skills.map((skill, idx) => (
-                  <div 
-                    key={idx} 
+                  <div
+                    key={idx}
                     className="skill-card visible"
                   >
                     <div

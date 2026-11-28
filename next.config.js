@@ -5,15 +5,15 @@ const nextConfig = {
     return [
       {
         source: '/cv',
-        destination: '/Mostafa_Wahba_Frontend_Developer_CV.pdf',
+        destination: '/Mostafa_Wahba_CV_FrontEnd.pdf',
       },
       {
         source: '/cv.pdf',
-        destination: '/Mostafa_Wahba_Frontend_Developer_CV.pdf',
+        destination: '/Mostafa_Wahba_CV_FrontEnd.pdf',
       },
       {
         source: '/resume.pdf',
-        destination: '/Mostafa_Wahba_Frontend_Developer_CV.pdf',
+        destination: '/Mostafa_Wahba_CV_FrontEnd.pdf',
       },
     ];
   },
