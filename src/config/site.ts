@@ -45,7 +45,7 @@ export const siteConfig = {
   // Profile Information
   name: "Mostafa Wahba",
   role: "Frontend Engineer",
-  shortBio: "I am a versatile Software Developer specializing in modern JavaScript ecosystems (React 19, Next.js 15, TypeScript) and robust backend architectures (Laravel, PHP, REST APIs). I build high-performance, scalable web applications, ranging from complex enterprise ERP systems to conversion-optimized e-commerce stores.",
+  shortBio: "Frontend Engineer specializing in React, Next.js, Vue.js, Nuxt.js, TypeScript, and Tailwind CSS, with solid experience in WordPress and Laravel web apps.",
   avatar: "/assets/images/me/H22C1262.webp",
 
   // Personal Info (Resume Page)
