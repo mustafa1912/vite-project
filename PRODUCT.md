@@ -1,7 +1,7 @@
 # PRODUCT.md — Product Truth
 
 ## Project
-**Mostafa Wahba — Senior Full Stack & Creative Developer Portfolio (Apex Next.js 15 Template)**
+**Mostafa Wahba — Senior Frontend Engineer & Creative Developer Portfolio (Apex Next.js 15 Template)**
 
 ## Purpose
 A premier personal portfolio and digital resume designed for software engineers, frontend architects, and creative tech professionals. Engineered for dual purposes:
@@ -9,7 +9,7 @@ A premier personal portfolio and digital resume designed for software engineers,
 2. Commercial-ready digital asset for **Envato Market (ThemeForest / Envato Elements)** built to the highest coding, accessibility, and packaging standards.
 
 ## Target Audience
-- Recruiters, CTOs, and clients seeking a top-tier Full Stack developer.
+- Recruiters, CTOs, and clients seeking a top-tier Frontend Engineer developer.
 - Developers and agencies purchasing a high-performance Next.js 15 portfolio template on ThemeForest.
 
 ## Key Deliverables

@@ -5,7 +5,6 @@ import './globals.css';
 import LayoutClient from './layout-client';
 import { siteConfig } from '../config/site';
 
-// Load fonts with Next.js font optimization (local self-hosting during build)
 const outfit = Outfit({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700', '800', '900'],
@@ -20,45 +19,62 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-// Professional Metadata API Setup for SEO Excellence
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | ${siteConfig.role}`,
+  metadataBase: new URL('https://mostafa-wahba.vercel.app'),
+  title: {
+    default: `${siteConfig.name} | ${siteConfig.role}`,
+    template: `%s | ${siteConfig.name}`,
+  },
   description: siteConfig.shortBio,
   keywords: [
     siteConfig.name,
+    'مصطفى وهبة',
     'Software Engineer',
     'Frontend Developer',
-    'Full Stack Engineer',
+    'Full Stack Developer',
+    'Frontend Engineer',
     'React Developer',
-    'Next.js Portfolio',
+    'Next.js Developer',
     'TypeScript Developer',
-    'Tailwind CSS',
-    'Web Developer Resume',
-    'Interactive Portfolio'
+    'Laravel Developer',
+    'Web Developer Portfolio',
   ],
+  authors: [{ name: siteConfig.name, url: 'https://mostafa-wahba.vercel.app' }],
+  creator: siteConfig.name,
   alternates: {
     canonical: '/',
-  },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
   },
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.shortBio,
-    // url: 'https://example.com',
-    siteName: siteConfig.templateName,
+    url: 'https://mostafa-wahba.vercel.app',
+    siteName: siteConfig.name,
     locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: '/images/logo.png', // تأكد من وضع صورة 1200x630 بصيغة png أو jpg
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} - ${siteConfig.role}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.shortBio,
+    images: ['/images/logo.png'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -70,9 +86,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
       <body>
-        <LayoutClient>
-          {children}
-        </LayoutClient>
+        <LayoutClient>{children}</LayoutClient>
       </body>
     </html>
   );

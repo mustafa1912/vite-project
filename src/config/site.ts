@@ -37,14 +37,14 @@ export interface ProjectItem {
 
 export const siteConfig = {
   // Theme & Meta Information
-  templateName: "Mostafa Wahba | Full Stack & Modern JS Developer Portfolio",
+  templateName: "Mostafa Wahba | Frontend Engineer Portfolio",
   version: "1.0.0",
   author: "Mostafa Wahba",
   authorUrl: "https://mostafa-wahba.vercel.app",
 
   // Profile Information
   name: "Mostafa Wahba",
-  role: "Full Stack & Modern JS Developer",
+  role: "Frontend Engineer",
   shortBio: "I am a versatile Software Developer specializing in modern JavaScript ecosystems (React 19, Next.js 15, TypeScript) and robust backend architectures (Laravel, PHP, REST APIs). I build high-performance, scalable web applications, ranging from complex enterprise ERP systems to conversion-optimized e-commerce stores.",
   avatar: "/assets/images/me/H22C1262.webp",
 
@@ -55,7 +55,7 @@ export const siteConfig = {
     age: "25 Years",
     nationality: "Egyptian",
     freelance: "Available",
-    address: "Quesna Menoufia, Egypt",
+    address: "Cairo, Egypt",
     phone: "+20 100 288 3812",
     email: "mostafaw338@gmail.com",
     languages: "Arabic, English",
