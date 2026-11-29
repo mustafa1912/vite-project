@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/logo.png', // تأكد من وضع صورة 1200x630 بصيغة png أو jpg
+        url: '/logo.png', // تأكد من وضع صورة 1200x630 بصيغة png أو jpg
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} - ${siteConfig.role}`,
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} | ${siteConfig.role}`,
     description: siteConfig.shortBio,
-    images: ['/images/logo.png'],
+    images: ['/logo.png'],
   },
   robots: {
     index: true,
