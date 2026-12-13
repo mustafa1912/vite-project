@@ -6,6 +6,54 @@ interface TechIconProps {
   size?: number;
 }
 
+const SUPPORTED_TECH_ICONS = new Set([
+  'typescript',
+  'ts',
+  'nextjs',
+  'next',
+  'nxt',
+  'react',
+  'reactjs',
+  'rc',
+  'vue',
+  'vuejs',
+  'php',
+  'laravel',
+  'laravel(basics)',
+  'lar',
+  'tailwindcss',
+  'tailwind',
+  'tw',
+  'bootstrap',
+  'bootstrap5',
+  'bs',
+  'wordpress',
+  'customthemes',
+  'customposttypes',
+  'wpml',
+  'wp',
+  'elementor',
+  'elementorpro',
+  'el',
+  'seo',
+  'seooptimization',
+  'technicalseo',
+  'corewebvitals',
+  'html',
+  'html5',
+  'css',
+  'css3',
+  'javascript',
+  'javascriptes6+',
+  'js',
+  'git',
+]);
+
+export function hasTechIcon(name: string): boolean {
+  const normalized = name.toLowerCase().replace(/[\s\-_.]/g, '');
+  return SUPPORTED_TECH_ICONS.has(normalized);
+}
+
 export default function TechIcon({ name, className = '', size = 32 }: TechIconProps) {
   const normalized = name.toLowerCase().replace(/[\s\-_.]/g, '');
 
