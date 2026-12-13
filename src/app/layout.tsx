@@ -25,35 +25,33 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} | ${siteConfig.role}`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.shortBio,
+  description: siteConfig.metaDescription,
   keywords: [
     siteConfig.name,
     'مصطفى وهبة',
-    'Software Engineer',
-    'Frontend Developer',
-    'Full Stack Developer',
-    'Frontend Engineer',
+    'Front-End Developer',
     'React Developer',
     'Next.js Developer',
     'TypeScript Developer',
-    'Laravel Developer',
+    'Vue.js Developer',
+    'WordPress Developer',
     'Web Developer Portfolio',
   ],
   authors: [{ name: siteConfig.name, url: 'https://mostafa-wahba.vercel.app' }],
   creator: siteConfig.name,
   alternates: {
-    canonical: '/',
+    canonical: 'https://mostafa-wahba.vercel.app',
   },
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.role}`,
-    description: siteConfig.shortBio,
+    description: siteConfig.metaDescription,
     url: 'https://mostafa-wahba.vercel.app',
     siteName: siteConfig.name,
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: '/logo.png', // تأكد من وضع صورة 1200x630 بصيغة png أو jpg
+        url: '/logo.png',
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} - ${siteConfig.role}`,
@@ -63,7 +61,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} | ${siteConfig.role}`,
-    description: siteConfig.shortBio,
+    description: siteConfig.metaDescription,
     images: ['/logo.png'],
   },
   robots: {

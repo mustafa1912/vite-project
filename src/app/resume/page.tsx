@@ -1,8 +1,39 @@
 import React from 'react';
+import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig } from '../../config/site';
 import TechIcon from '../../components/common/TechIcon';
+
+export const metadata: Metadata = {
+  title: 'Resume — Front-End Developer',
+  description: siteConfig.metaDescription,
+  alternates: {
+    canonical: 'https://mostafa-wahba.vercel.app/resume',
+  },
+  openGraph: {
+    title: `Resume | ${siteConfig.name} - ${siteConfig.role}`,
+    description: siteConfig.metaDescription,
+    url: 'https://mostafa-wahba.vercel.app/resume',
+    siteName: siteConfig.name,
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: '/logo.png',
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} - ${siteConfig.role}`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `Resume | ${siteConfig.name} - ${siteConfig.role}`,
+    description: siteConfig.metaDescription,
+    images: ['/logo.png'],
+  },
+};
 
 export default function ResumePage() {
   const { personalInfo, stats, skills, experience, education } = siteConfig;
@@ -25,6 +56,7 @@ export default function ResumePage() {
               <div className="row">
                 <div className="col-12">
                   <h2 className="text-uppercase custom-title mb-0 ft-wt-600 h3">personal infos</h2>
+                  <p className="open-sans-font mt-3 mb-3">{siteConfig.shortBio}</p>
                 </div>
                 <div className="col-12 d-block d-sm-none mb-4">
                   <div className="main-img-mobile rounded overflow-hidden mx-auto" style={{ maxWidth: '230px', border: '4px solid var(--border-color)' }}>
@@ -50,23 +82,23 @@ export default function ResumePage() {
                       <strong className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.lastName}</strong>
                     </li>
                     <li>
-                      <span className="title">Age :</span>{' '}
-                      <strong className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.age}</strong>
-                    </li>
-                    <li>
                       <span className="title">Nationality :</span>{' '}
                       <strong className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.nationality}</strong>
                     </li>
                     <li>
-                      <span className="title">Freelance :</span>{' '}
-                      <strong className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.freelance}</strong>
+                      <span className="title">Availability :</span>{' '}
+                      <strong className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.availability}</strong>
+                    </li>
+                    <li>
+                      <span className="title">Languages :</span>{' '}
+                      <span className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.languages}</span>
                     </li>
                   </ul>
                 </div>
                 <div className="col-12 col-sm-6">
                   <ul className="about-list list-unstyled open-sans-font">
                     <li>
-                      <span className="title">Address :</span>{' '}
+                      <span className="title">Location :</span>{' '}
                       <span className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.address}</span>
                     </li>
                     <li>
@@ -86,22 +118,30 @@ export default function ResumePage() {
                       </span>
                     </li>
                     <li>
-                      <span className="title">Languages :</span>{' '}
-                      <span className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.languages}</span>
+                      <span className="title">LinkedIn :</span>{' '}
+                      <span className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">
+                        <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-heading)' }} aria-label="Visit LinkedIn profile">
+                          mostafa-wahba-dev
+                        </a>
+                      </span>
                     </li>
                     <li>
-                      <span className="title">Skype :</span>{' '}
-                      <span className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">{personalInfo.skype}</span>
+                      <span className="title">GitHub :</span>{' '}
+                      <span className="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">
+                        <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-heading)' }} aria-label="Visit GitHub profile">
+                          mustafa1912
+                        </a>
+                      </span>
                     </li>
                   </ul>
                 </div>
                 <div className="col-12 mt-3 d-flex flex-wrap gap-4">
                   <a
                     className="button"
-                    href="/Mostafa_Wahba_CV_FrontEnd.pdf"
+                    href="/Mostafa_Wahba_Frontend_Developer_CV.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    download="Mostafa_Wahba_CV_FrontEnd.pdf"
+                    download="Mostafa_Wahba_Frontend_Developer_CV.pdf"
                     aria-label="Download my Curriculum Vitae in PDF format"
                   >
                     <span className="button-text">Download CV</span>
@@ -210,9 +250,19 @@ export default function ResumePage() {
                       <span>{item.place}</span>
                     </div>
 
-                    <p className="exp-card-desc open-sans-font">
-                      {item.description}
-                    </p>
+                    {item.bullets && item.bullets.length > 0 ? (
+                      <ul className="exp-card-desc open-sans-font ps-3 mb-3">
+                        {item.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx}>{bullet}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      item.description && (
+                        <p className="exp-card-desc open-sans-font">
+                          {item.description}
+                        </p>
+                      )
+                    )}
 
                     {item.skills && item.skills.length > 0 && (
                       <div className="exp-card-skills" aria-label="Skills applied">

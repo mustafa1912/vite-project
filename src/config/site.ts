@@ -16,7 +16,8 @@ export interface TimelineItem {
   time: string;
   title: string;
   place: string;
-  description: string;
+  description?: string;
+  bullets?: string[];
   type?: string;
   skills?: string[];
   certificateUrl?: string;
@@ -37,37 +38,38 @@ export interface ProjectItem {
 
 export const siteConfig = {
   // Theme & Meta Information
-  templateName: "Mostafa Wahba | Frontend Engineer Portfolio",
+  templateName: "Mostafa Wahba | Front-End Developer Portfolio",
   version: "1.0.0",
   author: "Mostafa Wahba",
   authorUrl: "https://mostafa-wahba.vercel.app",
 
   // Profile Information
   name: "Mostafa Wahba",
-  role: "Frontend Engineer",
-  shortBio: "Frontend Engineer specializing in React, Next.js, Vue.js, Nuxt.js, TypeScript, and Tailwind CSS, with solid experience in WordPress and Laravel web apps.",
+  role: "Front-End Developer",
+  shortBio:
+    "Front-End Developer with 4+ years of experience building fast, responsive web apps with React, Next.js, TypeScript and Vue.js, plus custom WordPress and WooCommerce solutions. Delivered 20+ production websites, including bilingual Arabic/English products with full RTL/LTR support. Focused on performance, SEO and accessibility.",
+  metaDescription:
+    "Front-End Developer with 4+ years of experience in React, Next.js, TypeScript, Vue.js & WordPress. 20+ bilingual RTL/LTR sites focused on performance, SEO & accessibility.",
   avatar: "/assets/images/me/H22C1262.webp",
 
   // Personal Info (Resume Page)
   personalInfo: {
     firstName: "Mostafa",
-    lastName: "Wahba afifa",
-    age: "25 Years",
+    lastName: "Wahba",
     nationality: "Egyptian",
-    freelance: "Available",
+    availability: "Open to Gulf relocation / remote",
     address: "Cairo, Egypt",
     phone: "+20 100 288 3812",
     email: "mostafaw338@gmail.com",
     languages: "Arabic, English",
-    skype: "mostafa.wahba",
+    linkedin: "https://www.linkedin.com/in/mostafa-wahba-dev/",
+    github: "https://github.com/mustafa1912",
   },
 
   // Professional Statistics
   stats: [
     { value: "4+", label: "Years of Experience" },
-    { value: "30+", label: "Completed Projects" },
-    { value: "25+", label: "Happy Clients" },
-    { value: "100%", label: "Satisfaction Rate" },
+    { value: "20+", label: "Production Websites" },
   ],
 
   // Social Links
@@ -93,59 +95,107 @@ export const siteConfig = {
 
   // Skills
   skills: [
-    { label: "TypeScript", abbr: "TS", tag: "Language", color: "#3178c6", bg: "#00152b", border: "#003d73" },
-    { label: "Next.js", abbr: "NXT", tag: "Framework", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
-    { label: "React", abbr: "RC", tag: "Framework", color: "#61dafb", bg: "#001a26", border: "#004060" },
-    { label: "Vue.js", abbr: "VUE", tag: "Framework", color: "#42b883", bg: "#001a11", border: "#004d33" },
-    { label: "Nuxt.js", abbr: "NXT", tag: "Framework", color: "#00dc82", bg: "#001a0f", border: "#004d2e" },
-    { label: "PHP", abbr: "PHP", tag: "Language", color: "#777bb4", bg: "#0d0f1a", border: "#25273d" },
-    { label: "Laravel", abbr: "LAR", tag: "Backend", color: "#ff2d20", bg: "#200604", border: "#50100c" },
+    // Frontend
+    { label: "HTML5", abbr: "H5", tag: "Frontend", color: "#e44d26", bg: "#1f0d06", border: "#4d1f0e" },
+    { label: "CSS3", abbr: "C3", tag: "Frontend", color: "#264de4", bg: "#08122b", border: "#152b63" },
+    { label: "JavaScript ES6+", abbr: "JS", tag: "Frontend", color: "#f7df1e", bg: "#1f1b05", border: "#4d430c" },
+    { label: "TypeScript", abbr: "TS", tag: "Frontend", color: "#3178c6", bg: "#00152b", border: "#003d73" },
+    { label: "React", abbr: "RC", tag: "Frontend", color: "#61dafb", bg: "#001a26", border: "#004060" },
+    { label: "Next.js", abbr: "NXT", tag: "Frontend", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Vue.js", abbr: "VUE", tag: "Frontend", color: "#42b883", bg: "#001a11", border: "#004d33" },
+    // State
+    { label: "Redux Toolkit", abbr: "RTK", tag: "State", color: "#764abc", bg: "#150d26", border: "#35205e" },
+    { label: "Zustand", abbr: "ZUS", tag: "State", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Pinia", abbr: "PIN", tag: "State", color: "#ffd859", bg: "#1f1a08", border: "#4d4012" },
+    { label: "Context API", abbr: "CTX", tag: "State", color: "#61dafb", bg: "#001a26", border: "#004060" },
+    // Styling
     { label: "Tailwind CSS", abbr: "TW", tag: "Styling", color: "#38bdf8", bg: "#001a28", border: "#003a50" },
-    { label: "Bootstrap", abbr: "BS", tag: "UI Kit", color: "#60a5fa", bg: "#001a28", border: "#003050" },
-    { label: "WordPress", abbr: "WP", tag: "CMS", color: "#4ade80", bg: "#002010", border: "#005025" },
-    { label: "Elementor", abbr: "EL", tag: "Builder", color: "#fb923c", bg: "#1a0800", border: "#401800" },
-    { label: "SEO Optimization", abbr: "SEO", tag: "Marketing", color: "#22d3ee", bg: "#001a28", border: "#003a50" },
+    { label: "SCSS/Sass", abbr: "SASS", tag: "Styling", color: "#cd6799", bg: "#1f0e17", border: "#4d2339" },
+    { label: "Bootstrap 5", abbr: "BS", tag: "Styling", color: "#7952b3", bg: "#150e24", border: "#342257" },
+    // WordPress
+    { label: "Custom Themes", abbr: "WP", tag: "WordPress", color: "#21759b", bg: "#071821", border: "#133d52" },
+    { label: "Elementor Pro", abbr: "EL", tag: "WordPress", color: "#92003b", bg: "#1f000d", border: "#4d0020" },
+    { label: "WooCommerce", abbr: "WOO", tag: "WordPress", color: "#96588a", bg: "#1c101a", border: "#452740" },
+    { label: "ACF", abbr: "ACF", tag: "WordPress", color: "#00e4bc", bg: "#001f19", border: "#004d3f" },
+    { label: "Custom Post Types", abbr: "CPT", tag: "WordPress", color: "#21759b", bg: "#071821", border: "#133d52" },
+    { label: "WPML", abbr: "WPML", tag: "WordPress", color: "#21759b", bg: "#071821", border: "#133d52" },
+    // Backend & APIs
+    { label: "REST APIs", abbr: "API", tag: "Backend & APIs", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Axios", abbr: "AX", tag: "Backend & APIs", color: "#5a29e4", bg: "#110829", border: "#2b1466" },
+    { label: "Fetch", abbr: "FT", tag: "Backend & APIs", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "JWT", abbr: "JWT", tag: "Backend & APIs", color: "#d63aff", bg: "#1c0824", border: "#471459" },
+    { label: "PHP", abbr: "PHP", tag: "Backend & APIs", color: "#777bb4", bg: "#0d0f1a", border: "#25273d" },
+    { label: "Laravel (basics)", abbr: "LAR", tag: "Backend & APIs", color: "#ff2d20", bg: "#200604", border: "#50100c" },
+    // Testing
+    { label: "Jest", abbr: "JEST", tag: "Testing", color: "#c21325", bg: "#210508", border: "#520c14" },
+    { label: "WCAG", abbr: "A11Y", tag: "Testing", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Cross-browser and Responsive Testing", abbr: "QA", tag: "Testing", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    // Optimization
+    { label: "Technical SEO", abbr: "SEO", tag: "Optimization", color: "#22d3ee", bg: "#001a28", border: "#003a50" },
+    { label: "Core Web Vitals", abbr: "CWV", tag: "Optimization", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Cloudflare CDN", abbr: "CF", tag: "Optimization", color: "#f38020", bg: "#211205", border: "#522d0c" },
+    { label: "Google Analytics", abbr: "GA", tag: "Optimization", color: "#e37400", bg: "#211100", border: "#522a00" },
+    // Tools
+    { label: "Git", abbr: "GIT", tag: "Tools", color: "#f05032", bg: "#210c08", border: "#521e14" },
+    { label: "GitHub", abbr: "GH", tag: "Tools", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Vercel", abbr: "VCL", tag: "Tools", color: "#0D5257", bg: "var(--bg-surface)", border: "var(--border-color)" },
+    { label: "Figma", abbr: "FIG", tag: "Tools", color: "#a259ff", bg: "#170d26", border: "#39205e" },
+    { label: "VS Code", abbr: "VSC", tag: "Tools", color: "#007acc", bg: "#001321", border: "#003052" },
+    { label: "Photoshop", abbr: "PS", tag: "Tools", color: "#31a8ff", bg: "#081826", border: "#143c5e" },
   ] as SkillItem[],
 
   // Experience Timeline
   experience: [
     {
-      time: "2026 - Present",
-      title: "Senior Front-End Developer | WordPress Developer",
+      time: "May 2026 – Present",
+      title: "Front-End & WordPress Developer",
       place: "PureSoft",
-      type: "On Site",
-      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WordPress", "WebFlow", "vue"],
-      description: "Built and maintained responsive web applications using React.js, JavaScript, and Tailwind CSS, alongside custom WordPress and WooCommerce solutions. Integrated REST APIs and optimized performance and SEO for scalable web interfaces.",
+      type: "Egypt",
+      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux Toolkit", "Zustand", "WordPress", "WooCommerce"],
+      bullets: [
+        "Build and maintain responsive web apps with React, Next.js (SSR/SSG), TypeScript and Tailwind CSS, using Redux Toolkit/Zustand.",
+        "Develop custom WordPress themes and Elementor/WooCommerce solutions.",
+        "Integrate REST APIs and improve performance, technical SEO and Core Web Vitals.",
+        "Collaborate with designers and back-end developers.",
+      ],
     },
     {
-      time: "2023 - Present",
-      title: "Senior Front-End Developer | WordPress Developer",
-      place: "Freelance & Agency Projects",
-      type: "Freelance",
-      skills: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WordPress"],
-      description: "Spearheaded the engineering of high-performance web applications, headless real estate portals, and custom WordPress WooCommerce solutions.",
+      time: "2024 – Apr 2026",
+      title: "Freelance Front-End Developer (Part-time)",
+      place: "Self-Employed",
+      type: "Remote",
+      skills: ["React", "Vue.js", "Pinia", "WordPress", "WPML", "ACF", "Elementor"],
+      bullets: [
+        "Delivered client projects with React, Vue.js and WordPress, from requirements to post-launch support.",
+        "Built bilingual Arabic/English WordPress websites with WPML and full RTL/LTR support.",
+        "Designed and launched the Insider Menofia news platform and built the Tashteeb cost estimator.",
+      ],
     },
     {
-      time: "Jan 2023 - Apr 2023",
-      title: "Frontend Developer",
-      place: "Jawda Engineering Consultants - JEC",
-      type: "Freelance · Remote",
-      skills: ["WordPress", "Web Design", "UI/UX"],
-      description: "Engineered responsive corporate web solutions and custom WordPress platforms for JAWDA Engineering Consultants (JEC), specializing in high-voltage substations and electrical infrastructure across Egypt and Saudi Arabia.",
+      time: "2022 – 2024",
+      title: "Front-End & WordPress Developer",
+      place: "NajezSoft",
+      type: "Egypt",
+      skills: ["HTML5", "CSS3", "JavaScript", "React", "Laravel", "WordPress", "WooCommerce", "Figma"],
+      bullets: [
+        "Developed responsive websites and web apps with HTML, CSS, JavaScript and React.",
+        "Built the bilingual Al-Motamizon website with Laravel.",
+        "Built custom WordPress themes and WooCommerce stores.",
+        "Converted Figma designs into pixel-perfect interfaces.",
+      ],
     },
-    {
-      time: "2021 - 2023",
-      title: "Front End Web Developer",
-      place: "NajezSoft & Digital Agencies",
-      type: "Agency",
-      skills: ["React", "JavaScript (ES6+)", "Bootstrap"],
-      description: "Developed customized, mobile-first web applications using React, modern JavaScript (ES6+), Bootstrap, and responsive UI architectures.",
-    },
-
   ] as TimelineItem[],
 
   // Education & Certifications
   education: [
+    {
+      time: "2023",
+      title: "B.Sc. in Computer Science",
+      place: "Menoufia University",
+      type: "Bachelor's Degree",
+      skills: ["Computer Science"],
+      description: "Bachelor of Science in Computer Science from Menoufia University.",
+    },
     {
       time: "2026 - March",
       title: "Modern JavaScript: ES6 and beyond",
@@ -208,20 +258,56 @@ export const siteConfig = {
   // Portfolio Projects (All 31 authentic projects with real, valid images)
   projects: [
     {
-      id: 105,
+      id: 103,
       number: "01",
+      title: "Dar Al-Omran",
+      filter: "React",
+      date: "Nov 2026",
+      cover: "/assets/images/daralomran-1.png",
+      url: "https://daralomran-realestate.vercel.app",
+      tags: "Next.js · React 19 · TypeScript · Tailwind CSS · Vercel · Bilingual (AR/EN)",
+      gallery: Array.from({ length: 19 }, (_, i) => `/assets/images/daralomran-${i + 1}.png`),
+      summary: "Bilingual Arabic/English luxury real estate platform with full RTL/LTR layouts, multi-filter property search, dynamic listing pages, and consultation forms.",
+    },
+    {
+      id: 105,
+      number: "02",
       title: "Tashteeb",
       filter: "vue",
       date: "10/2026",
       cover: "/assets/images/tashteeb1_result.webp",
-      url: "https://tashteeb-pi.vercel.app/",
-      tags: "Cost Calculator · Real Estate & Finishing · Bilingual (AR/EN) · RTL Design · Responsive UI",
+      url: "https://tashteeb-pi.vercel.app",
+      tags: "Vue.js · Pinia · JavaScript · Charts · Local Storage · Arabic/English (RTL)",
       gallery: Array.from({ length: 17 }, (_, i) => `/assets/images/tashteeb${i + 1}_result.webp`),
-      summary: "An apartment finishing cost calculator for the Egyptian market, offering instant estimates, live material prices, and detailed quotations in Arabic and English.",
+      summary: "Interactive apartment finishing cost estimator with Pinia state management, material price index charts, tier comparisons, and Arabic/English RTL support.",
     },
     {
-      id: 105,
-      number: "01",
+      id: 7,
+      number: "03",
+      title: "Insider Menofia",
+      filter: "WordPress",
+      date: "Oct 2025",
+      cover: "/assets/images/insidermenofia1.webp",
+      url: "https://insidermenofia.com",
+      tags: "WordPress · ACF · Elementor · Cloudflare · SEO",
+      gallery: Array.from({ length: 7 }, (_, i) => `/assets/images/insidermenofia${i + 1}.webp`),
+      summary: "Scalable WordPress news platform built with ACF, custom post types, Cloudflare CDN, and technical SEO, earning 5.7K+ monthly search impressions.",
+    },
+    {
+      id: 10,
+      number: "04",
+      title: "Al-Motamizon",
+      filter: "PHP",
+      date: "Dec 2023",
+      cover: "/assets/images/al-motamizon1_result.webp",
+      url: "https://al-motamizon.com/en",
+      tags: "Laravel · PHP · Blade · Arabic/English (RTL/LTR) · SEO",
+      gallery: Array.from({ length: 7 }, (_, i) => `/assets/images/al-motamizon${i + 1}_result.webp`),
+      summary: "Bilingual Arabic/English corporate website for a contracting company built with Laravel, localized routes (/ar, /en), RTL/LTR layouts, and dynamic project pages.",
+    },
+    {
+      id: 106,
+      number: "05",
       title: "4d",
       filter: "Webflow",
       date: "10/2026",
@@ -233,7 +319,7 @@ export const siteConfig = {
     },
     {
       id: 104,
-      number: "02",
+      number: "06",
       title: "mepco",
       filter: "WordPress",
       date: "Nov 2026",
@@ -243,19 +329,8 @@ export const siteConfig = {
       gallery: Array.from({ length: 8 }, (_, i) => `/assets/images/mepco${i + 1}_result.webp`),
     },
     {
-      id: 103,
-      number: "03",
-      title: "daralomran",
-      filter: "React",
-      date: "Nov 2026",
-      cover: "/assets/images/daralomran-1.png",
-      url: "https://daralomran-realestate.vercel.app",
-      tags: "Next.js · React 19 · TypeScript · Tailwind CSS · Luxury Real Estate · Bilingual",
-      gallery: Array.from({ length: 19 }, (_, i) => `/assets/images/daralomran-${i + 1}.png`),
-    },
-    {
       id: 100,
-      number: "04",
+      number: "07",
       title: "hurghadaway",
       filter: "WordPress",
       date: "Jul 2026",
@@ -266,7 +341,7 @@ export const siteConfig = {
     },
     {
       id: 101,
-      number: "05",
+      number: "08",
       title: "ROI Development",
       filter: "WordPress",
       date: "Jul 2026",
@@ -277,7 +352,7 @@ export const siteConfig = {
     },
     {
       id: 102,
-      number: "06",
+      number: "09",
       title: "Academy Pure Soft",
       filter: "WordPress",
       date: "Jul 2026",
@@ -288,7 +363,7 @@ export const siteConfig = {
     },
     {
       id: 1,
-      number: "07",
+      number: "10",
       title: "Enterprise ERP System",
       filter: "React",
       date: "Jun 2026",
@@ -299,7 +374,7 @@ export const siteConfig = {
     },
     {
       id: 2,
-      number: "08",
+      number: "11",
       title: "Saif_dK Project",
       filter: "HTML",
       date: "May 2026",
@@ -310,7 +385,7 @@ export const siteConfig = {
     },
     {
       id: 3,
-      number: "09",
+      number: "12",
       title: "nutramena Project",
       filter: "WordPress",
       date: "May 2026",
@@ -321,7 +396,7 @@ export const siteConfig = {
     },
     {
       id: 4,
-      number: "10",
+      number: "13",
       title: "issgroups Project",
       filter: "WordPress",
       date: "Mar 2026",
@@ -332,7 +407,7 @@ export const siteConfig = {
     },
     {
       id: 5,
-      number: "11",
+      number: "14",
       title: "chitotech Project",
       filter: "WordPress",
       date: "Jan 2026",
@@ -343,7 +418,7 @@ export const siteConfig = {
     },
     {
       id: 6,
-      number: "12",
+      number: "15",
       title: "KanbanBoard Project",
       filter: "React",
       date: "Oct 2025",
@@ -353,19 +428,8 @@ export const siteConfig = {
       gallery: Array.from({ length: 3 }, (_, i) => `/assets/images/KanbanBoard${i + 1}.webp`),
     },
     {
-      id: 7,
-      number: "13",
-      title: "insidermenofia Project",
-      filter: "WordPress",
-      date: "Oct 2025",
-      cover: "/assets/images/insidermenofia1.webp",
-      url: "https://insidermenofia.com/",
-      tags: "WordPress · Custom Theme · Responsive Design · SEO · Performance",
-      gallery: Array.from({ length: 7 }, (_, i) => `/assets/images/insidermenofia${i + 1}.webp`),
-    },
-    {
       id: 8,
-      number: "14",
+      number: "16",
       title: "ugec Project",
       filter: "WordPress",
       date: "Nov 2024",
@@ -376,7 +440,7 @@ export const siteConfig = {
     },
     {
       id: 9,
-      number: "15",
+      number: "17",
       title: "jawdaconsultant Project",
       filter: "WordPress",
       date: "Jan 2024",
@@ -390,19 +454,8 @@ export const siteConfig = {
       ],
     },
     {
-      id: 10,
-      number: "16",
-      title: "al-motamizon Project",
-      filter: "PHP",
-      date: "Dec 2023",
-      cover: "/assets/images/al-motamizon1_result.webp",
-      url: "https://al-motamizon.com/ar",
-      tags: "PHP · Custom E-Commerce · MySQL · JavaScript · Responsive Design",
-      gallery: Array.from({ length: 7 }, (_, i) => `/assets/images/al-motamizon${i + 1}_result.webp`),
-    },
-    {
       id: 11,
-      number: "17",
+      number: "18",
       title: "ghulam Project",
       filter: "PHP",
       date: "Nov 2023",
@@ -413,7 +466,7 @@ export const siteConfig = {
     },
     {
       id: 12,
-      number: "18",
+      number: "19",
       title: "noorcontrol Project",
       filter: "PHP",
       date: "Nov 2023",
@@ -424,7 +477,7 @@ export const siteConfig = {
     },
     {
       id: 13,
-      number: "19",
+      number: "20",
       title: "asiaf Project",
       filter: "PHP",
       date: "Oct 2023",
@@ -435,7 +488,7 @@ export const siteConfig = {
     },
     {
       id: 14,
-      number: "20",
+      number: "21",
       title: "kfs-hiet Project",
       filter: "React",
       date: "Aug 2023",
@@ -446,7 +499,7 @@ export const siteConfig = {
     },
     {
       id: 15,
-      number: "21",
+      number: "22",
       title: "citysquares Project",
       filter: "WordPress",
       date: "Jul 2023",
@@ -457,7 +510,7 @@ export const siteConfig = {
     },
     {
       id: 16,
-      number: "22",
+      number: "23",
       title: "osqufia Project",
       filter: "PHP",
       date: "Jun 2023",
@@ -468,7 +521,7 @@ export const siteConfig = {
     },
     {
       id: 17,
-      number: "23",
+      number: "24",
       title: "whitesand Project",
       filter: "PHP",
       date: "Nov 2021",
@@ -479,7 +532,7 @@ export const siteConfig = {
     },
     {
       id: 18,
-      number: "24",
+      number: "25",
       title: "us Project",
       filter: "PHP",
       date: "May 2023",
@@ -490,7 +543,7 @@ export const siteConfig = {
     },
     {
       id: 19,
-      number: "25",
+      number: "26",
       title: "CMS Project",
       filter: "React",
       date: "Feb 2021",
@@ -501,7 +554,7 @@ export const siteConfig = {
     },
     {
       id: 20,
-      number: "26",
+      number: "27",
       title: "HCR Project",
       filter: "C#",
       date: "Feb 2021",
@@ -512,7 +565,7 @@ export const siteConfig = {
     },
     {
       id: 21,
-      number: "27",
+      number: "28",
       title: "naseq Project",
       filter: "PHP",
       date: "Feb 2021",
@@ -523,7 +576,7 @@ export const siteConfig = {
     },
     {
       id: 22,
-      number: "28",
+      number: "29",
       title: "thite Project",
       filter: "PHP",
       date: "Feb 2021",
@@ -534,7 +587,7 @@ export const siteConfig = {
     },
     {
       id: 23,
-      number: "29",
+      number: "30",
       title: "henkleez Project",
       filter: "PHP",
       date: "Feb 2021",
@@ -545,7 +598,7 @@ export const siteConfig = {
     },
     {
       id: 24,
-      number: "30",
+      number: "31",
       title: "market Project",
       filter: "HTML",
       date: "Feb 2020",
@@ -563,7 +616,7 @@ export const siteConfig = {
     },
     {
       id: 25,
-      number: "31",
+      number: "32",
       title: "dashboed Project",
       filter: "HTML",
       date: "Feb 2020",

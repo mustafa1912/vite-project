@@ -106,32 +106,6 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
         </svg>
       );
 
-    case 'nuxt':
-    case 'nuxtjs':
-      return (
-        <svg
-          viewBox="0 0 48 48"
-          width={size}
-          height={size}
-          className={className}
-          aria-hidden="true"
-        >
-          <path
-            d="M26.2 36H42.5L31.8 17.5C31 16.2 29.1 16.2 28.3 17.5L20.8 30.6L18.7 26.8C17.9 25.5 16 25.5 15.2 26.8L10 36H19.5H26.2Z"
-            fill="#00DC82"
-          />
-          <path
-            d="M19.5 36H10L15.2 26.8C16 25.5 17.9 25.5 18.7 26.8L20.8 30.6L17.7 36H19.5Z"
-            fill="#003543"
-          />
-          <path
-            d="M4.5 36H18L10.3 22.7C9.5 21.4 7.6 21.4 6.8 22.7L4.5 36Z"
-            fill="#00DC82"
-            opacity="0.8"
-          />
-        </svg>
-      );
-
     case 'php':
       return (
         <svg
@@ -150,6 +124,7 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
       );
 
     case 'laravel':
+    case 'laravel(basics)':
     case 'lar':
       return (
         <svg
@@ -185,6 +160,7 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
       );
 
     case 'bootstrap':
+    case 'bootstrap5':
     case 'bs':
       return (
         <svg
@@ -206,6 +182,9 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
       );
 
     case 'wordpress':
+    case 'customthemes':
+    case 'customposttypes':
+    case 'wpml':
     case 'wp':
       return (
         <svg
@@ -224,6 +203,7 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
       );
 
     case 'elementor':
+    case 'elementorpro':
     case 'el':
       return (
         <svg
@@ -243,6 +223,8 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
 
     case 'seo':
     case 'seooptimization':
+    case 'technicalseo':
+    case 'corewebvitals':
       return (
         <svg
           viewBox="0 0 48 48"
@@ -283,6 +265,7 @@ export default function TechIcon({ name, className = '', size = 32 }: TechIconPr
       );
 
     case 'javascript':
+    case 'javascriptes6+':
     case 'js':
       return (
         <svg viewBox="0 0 630 630" width={size} height={size} className={className} aria-hidden="true">
