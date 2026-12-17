@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 
 interface LightboxProps {
@@ -16,11 +17,14 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
   useEffect(() => {
     if (isOpen) {
       setCurrentIndex(0);
+      document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
     } else {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     }
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
   }, [isOpen]);
@@ -49,11 +53,11 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose, handleNext, handlePrev]);
 
-  if (!isOpen || images.length === 0) return null;
+  if (!isOpen || images.length === 0 || typeof document === 'undefined') return null;
 
   const currentImg = images[currentIndex];
 
-  return (
+  return createPortal(
     <div
       className="custom-lightbox-overlay"
       role="dialog"
@@ -61,9 +65,13 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
       aria-label={`${title} Gallery`}
       onClick={onClose}
     >
-      <button 
-        className="lightbox-close" 
-        onClick={onClose} 
+      <button
+        type="button"
+        className="lightbox-close"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
         aria-label="Close Lightbox"
       >
         &times;
@@ -72,6 +80,7 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
       {images.length > 1 && (
         <>
           <button
+            type="button"
             className="lightbox-nav lightbox-prev"
             onClick={(e) => {
               e.stopPropagation();
@@ -82,6 +91,7 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
             &#10094;
           </button>
           <button
+            type="button"
             className="lightbox-nav lightbox-next"
             onClick={(e) => {
               e.stopPropagation();
@@ -100,8 +110,9 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
             src={currentImg}
             alt={`${title} - Image ${currentIndex + 1}`}
             className="lightbox-image"
-            width={1200}
-            height={900}
+            width={1920}
+            height={1080}
+            sizes="90vw"
             priority
           />
         </div>
@@ -112,6 +123,7 @@ export default function Lightbox({ isOpen, onClose, images, title }: LightboxPro
           </span>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
